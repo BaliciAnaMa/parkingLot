@@ -12,6 +12,7 @@ import ro.ulbs.parkinglot.entities.User;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
+import java.util.Collection;
 
 @Stateless
 public class CarsBean {
@@ -53,6 +54,50 @@ public class CarsBean {
         car.setOwner(user);
 
         entityManager.persist(car);
+    }
+
+    public CarDto findById(Long carId) {
+        LOG.info("findById");
+        try {
+            Car car = entityManager.find(Car.class, carId);
+            if (car == null) {
+                return null;
+            }
+            return new CarDto(
+                    car.getId(),
+                    car.getLicensePlate(),
+                    car.getParkingSpot(),
+                    car.getOwner().getUsername()
+            );
+        } catch (Exception ex) {
+            throw new EJBException(ex);
+        }
+    }
+
+    public void updateCar(Long carId, String licensePlate, String parkingSpot, Long ownerId) {
+        LOG.info("updateCar");
+
+        if (carId == null) {
+            return;
+        }
+
+        User newOwner = entityManager.find(User.class, ownerId);
+        Car car = entityManager.find(Car.class, carId);
+        car.setLicensePlate(licensePlate);
+        car.setParkingSpot(parkingSpot);
+        if (!newOwner.equals(car.getOwner())) {
+            car.setOwner(newOwner);
+            newOwner.getCars().add(car);
+        }
+    }
+
+    public void deleteCarsByIds(Collection<Long> carIds) {
+        LOG.info("deleteCarsByIds");
+
+        for (Long carId : carIds) {
+            Car car = entityManager.find(Car.class, carId);
+            entityManager.remove(car);
+        }
     }
 
 }
