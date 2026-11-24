@@ -1,6 +1,7 @@
 package ro.ulbs.parkinglot.ejb;
 import ro.ulbs.parkinglot.common.UserDto;
 import ro.ulbs.parkinglot.entities.User;
+import ro.ulbs.parkinglot.entities.UserGroup;
 import jakarta.ejb.EJBException;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
@@ -9,6 +10,9 @@ import jakarta.persistence.TypedQuery;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
+import jakarta.inject.Inject;
+import java.util.Collection;
+
 
 @Stateless
 public class UsersBean {
@@ -40,5 +44,27 @@ public class UsersBean {
             userDtos.add(userDto);
         }
         return userDtos;
+    }
+    @Inject
+    PasswordBean passwordBean;
+
+    public void createUser(String username, String email, String password, Collection<String> groups) {
+        LOG.info("createUser");
+        User newUser = new User();
+        newUser.setUsername(username);
+        newUser.setEmail(email);
+        newUser.setPassword(passwordBean.convertToSha256(password));
+        entityManager.persist(newUser);
+        assignGroupsToUser(username, groups);
+    }
+
+    private void assignGroupsToUser(String username, Collection<String> groups) {
+        LOG.info("assignGroupsToUser");
+        for (String group : groups) {
+            UserGroup userGroup = new UserGroup();
+            userGroup.setUsername(username);
+            userGroup.setUserGroups(group);
+            entityManager.persist(userGroup);
+        }
     }
 }
