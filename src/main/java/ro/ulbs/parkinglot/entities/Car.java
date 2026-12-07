@@ -11,6 +11,7 @@ public class Car {
     private Long id;
     private String licensePlate;
     private String parkingSpot;
+    private CarPhoto photo;
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "owner_id", nullable = false)
@@ -46,6 +47,14 @@ public class Car {
 
     public void setId(Long id) {
         this.id = id;
+    }
+    @OneToOne(mappedBy = "car", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    public CarPhoto getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(CarPhoto photo) {
+        this.photo = photo;
     }
 
 }
