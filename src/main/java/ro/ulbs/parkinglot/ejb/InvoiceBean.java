@@ -6,7 +6,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Stateful
-@SessionScoped
 public class InvoiceBean implements Serializable {
 
     private Set<Long> userIds = new HashSet<>();

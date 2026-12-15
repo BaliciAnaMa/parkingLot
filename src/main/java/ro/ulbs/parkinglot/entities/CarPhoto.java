@@ -14,7 +14,7 @@ public class CarPhoto {
 
     @Lob
     private byte[] fileContent;
-
+    @OneToOne
     private Car car;
 
     public Long getId() {
