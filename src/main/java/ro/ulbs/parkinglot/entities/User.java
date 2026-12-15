@@ -1,6 +1,8 @@
 package ro.ulbs.parkinglot.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Size;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -17,8 +19,17 @@ public class User {
     @OneToMany(mappedBy = "owner", orphanRemoval = true)
     private Set<Car> cars = new LinkedHashSet<>();
 
+    @Basic
+    @Size(min = 3, max = 100)
+    @Column(unique = true, nullable = false, length = 100)
     private String username;
+
+    @Email
+    @Column(unique = true, nullable = false, length = 100)
     private String email;
+
+    @Basic
+    @Column(nullable = false, length = 256)
     private String password;
 
     public Set<Car> getCars() {

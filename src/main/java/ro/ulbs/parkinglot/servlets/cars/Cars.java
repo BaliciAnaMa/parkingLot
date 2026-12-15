@@ -1,4 +1,4 @@
-package ro.ulbs.parkinglot.servlets;
+package ro.ulbs.parkinglot.servlets.cars;
 
 import jakarta.annotation.security.DeclareRoles;
 import jakarta.inject.Inject;
@@ -34,8 +34,9 @@ public class Cars extends HttpServlet {
             throws ServletException, IOException {
         List<CarDto> cars = carsBean.findAllCars();
         request.setAttribute("cars", cars);
-        request.setAttribute("numberOfFreeParkingSpots", 10);
-        request.getRequestDispatcher("/WEB-INF/pages/cars.jsp").forward(request, response);
+        int numberOfFreeParkingSpots = 10 - carsBean.countCars();
+        request.setAttribute("numberOfFreeParkingSpots", numberOfFreeParkingSpots);
+        request.getRequestDispatcher("/WEB-INF/pages/cars/cars.jsp").forward(request, response);
     }
 
     @Override

@@ -1,6 +1,7 @@
 package ro.ulbs.parkinglot.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "cars")
@@ -9,8 +10,16 @@ public class Car {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
     private Long id;
+
+    @Size(min = 3, max = 100)
+    @Column(unique = true, nullable = false, length = 100)
     private String licensePlate;
+
+    @Size(min = 3, max = 100)
+    @Column(unique = true, nullable = false, length = 100)
     private String parkingSpot;
+
+    @OneToOne(mappedBy = "car", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private CarPhoto photo;
 
     @ManyToOne(optional = false)
@@ -48,7 +57,7 @@ public class Car {
     public void setId(Long id) {
         this.id = id;
     }
-    @OneToOne(mappedBy = "car", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+
     public CarPhoto getPhoto() {
         return photo;
     }
@@ -56,5 +65,4 @@ public class Car {
     public void setPhoto(CarPhoto photo) {
         this.photo = photo;
     }
-
 }

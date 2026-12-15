@@ -11,4 +11,8 @@
             <form-error-page>/Login</form-error-page>
         </form-login-config>
     </login-config>
+
+    <security-role>
+        <role-name>INVOICING</role-name>
+    </security-role>
 </web-app>
